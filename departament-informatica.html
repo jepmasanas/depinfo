@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💾 Departament d'Informàtica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #37352f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #787774;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .project-card {
+            background: #ffffff;
+            border: 1px solid #e9e9e7;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #37352f;
+            margin-bottom: 8px;
+        }
+
+        .project-class {
+            font-size: 12px;
+            color: #787774;
+        }
+
+        .priority {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .priority.urgent {
+            background: #ffe2dd;
+            color: #eb5757;
+        }
+
+        .priority.high {
+            background: #fff4e6;
+            color: #f2994a;
+        }
+
+        .priority.medium {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+
+        .priority.low {
+            background: #f0f0f0;
+            color: #9e9e9e;
+        }
+
+        .project-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .progress-container {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #f1f1ef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2196f3, #1976d2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #787774;
+            margin-top: 4px;
+        }
+
+        .add-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #ffffff;
+            border: 1px solid #e9e9e7;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #37352f;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-button:hover {
+            background: #f7f7f5;
+        }
+
+        .tasks-section {
+            margin-top: 30px;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid #e9e9e7;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .task-item:hover {
+            background: #f7f7f5;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e9e9e7;
+            border-radius: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox.checked {
+            background: #2196f3;
+            border-color: #2196f3;
+            position: relative;
+        }
+
+        .task-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .task-text.completed {
+            text-decoration: line-through;
+            color: #9e9e9e;
+        }
+
+        .brain-dump {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fef9e7;
+            border: 1px solid #f9e79f;
+            border-radius: 8px;
+        }
+
+        .brain-dump-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .brain-dump-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .brain-note {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #f9e79f;
+        }
+
+        .brain-note-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #37352f;
+        }
+
+        .brain-note-description {
+            font-size: 13px;
+            color: #787774;
+            line-height: 1.5;
+        }
+
+        .empty-state {
+            font-size: 14px;
+            color: #9e9e9e;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e9e9e7;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #2196f3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976d2;
+        }
+
+        .btn-secondary {
+            background: #f1f1ef;
+            color: #37352f;
+        }
+
+        .btn-secondary:hover {
+            background: #e9e9e7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span style="font-size: 40px;">💾</span>
+            <h1>Departament d'Informàtica</h1>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Els projectes es carregaran aquí -->
+            </div>
+            <button class="add-button" onclick="openProjectModal()">
+                <span>➕</span> Nou Projecte
+            </button>
+        </div>
+
+        <div class="tasks-section">
+            <h2 class="section-title">☑️ Tasques</h2>
+            <div class="task-list" id="taskList">
+                <!-- Les tasques es carregaran aquí -->
+            </div>
+            <button class="add-button" onclick="openTaskModal()" style="margin-top: 12px;">
+                <span>➕</span> Afegir Tasca
+            </button>
+        </div>
+
+        <div class="brain-dump">
+            <div class="brain-dump-title">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span>🧠</span> Brain Dump
+                </div>
+            </div>
+            <div class="brain-dump-content" id="brainDumpContent">
+                <!-- Les notes es carregaran aquí -->
+            </div>
+            <button class="add-button" onclick="openBrainDumpModal()" style="margin-top: 12px;">
+                <span>➕</span> Afegir Nota
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal per afegir projectes -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Nou Projecte</h2>
+            <div class="form-group">
+                <label>Nom del projecte</label>
+                <input type="text" id="projectName" placeholder="Ex: Breakout 1SMX">
+            </div>
+            <div class="form-group">
+                <label>Classe</label>
+                <input type="text" id="projectClass" placeholder="Ex: 1SMX, 2DAM...">
+            </div>
+            <div class="form-group">
+                <label>Prioritat</label>
+                <select id="projectPriority">
+                    <option value="urgent">Urgent</option>
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Progrés (%)</label>
+                <input type="number" id="projectProgress" min="0" max="100" value="0">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="addProject()">Afegir</button>
+                <button class="btn btn-secondary" onclick="closeProjectModal()">Cancel·lar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal per afegir tasques -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Nova Tasca</h2>
+            <div class="form-group">
+                <label>Descripció de la tasca</label>
+                <input type="text" id="taskDescription" placeholder="Ex: Revisar documentació...">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="addTask()">Afegir</button>
+                <button class="btn btn-secondary" onclick="closeTaskModal()">Cancel·lar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal per afegir notes al Brain Dump -->
+    <div class="modal" id="brainDumpModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Nova Nota - Brain Dump</h2>
+            <div class="form-group">
+                <label>Títol</label>
+                <input type="text" id="brainDumpTitle" placeholder="Ex: Idea pel projecte...">
+            </div>
+            <div class="form-group">
+                <label>Descripció</label>
+                <input type="text" id="brainDumpDescription" placeholder="Detalls de la idea...">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="addBrainDumpNote()">Afegir</button>
+                <button class="btn btn-secondary" onclick="closeBrainDumpModal()">Cancel·lar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let projects = [];
+        let tasks = [];
+        let brainDumpNotes = [];
+
+        // ========== FUNCIONS API PROJECTES ==========
+        
+        async function loadProjects() {
+            try {
+                const response = await fetch(`${API_URL}/projects`);
+                projects = await response.json();
+                renderProjects();
+            } catch (error) {
+                console.error('Error carregant projectes:', error);
+            }
+        }
+
+        async function saveProject(projectData) {
+            try {
+                const response = await fetch(`${API_URL}/projects`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(projectData)
+                });
+                const newProject = await response.json();
+                await loadProjects();
+                return newProject;
+            } catch (error) {
+                console.error('Error guardant projecte:', error);
+            }
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = projects.map((project) => `
+                <div class="project-card" onclick="openProject(${project.id})">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">${project.name}</div>
+                            <div class="project-class">${project.class}</div>
+                        </div>
+                        <span class="priority ${project.priority}">${project.priority}</span>
+                    </div>
+                    <div class="project-status">
+                        <span class="status-badge">${project.status}</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${project.progress}%"></div>
+                        </div>
+                        <div class="progress-text">${project.progress}%</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProject(projectId) {
+            window.location.href = `project-detail.html?id=${projectId}`;
+        }
+
+        function openProjectModal() {
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        async function addProject() {
+            const name = document.getElementById('projectName').value;
+            const projectClass = document.getElementById('projectClass').value;
+            const priority = document.getElementById('projectPriority').value;
+            const progress = parseInt(document.getElementById('projectProgress').value);
+
+            if (name && projectClass) {
+                await saveProject({
+                    name: name,
+                    class: projectClass,
+                    priority: priority,
+                    progress: progress,
+                    status: 'In progress'
+                });
+                
+                closeProjectModal();
+                
+                // Netejar formulari
+                document.getElementById('projectName').value = '';
+                document.getElementById('projectClass').value = '';
+                document.getElementById('projectProgress').value = '0';
+            }
+        }
+
+        // ========== FUNCIONS API TASQUES ==========
+        
+        async function loadTasks() {
+            try {
+                const response = await fetch(`${API_URL}/tasks`);
+                tasks = await response.json();
+                renderTasks();
+            } catch (error) {
+                console.error('Error carregant tasques:', error);
+            }
+        }
+
+        async function saveTask(taskData) {
+            try {
+                const response = await fetch(`${API_URL}/tasks`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(taskData)
+                });
+                const newTask = await response.json();
+                await loadTasks();
+                return newTask;
+            } catch (error) {
+                console.error('Error guardant tasca:', error);
+            }
+        }
+
+        async function updateTask(taskId, taskData) {
+            try {
+                const response = await fetch(`${API_URL}/tasks/${taskId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(taskData)
+                });
+                await loadTasks();
+            } catch (error) {
+                console.error('Error actualitzant tasca:', error);
+            }
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+            list.innerHTML = tasks.map((task) => `
+                <div class="task-item">
+                    <div class="task-checkbox ${task.completed ? 'checked' : ''}" 
+                         onclick="toggleTask(${task.id})"></div>
+                    <div class="task-text ${task.completed ? 'completed' : ''}">${task.text}</div>
+                </div>
+            `).join('');
+        }
+
+        async function toggleTask(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                await updateTask(taskId, {
+                    text: task.text,
+                    completed: task.completed ? 0 : 1
+                });
+            }
+        }
+
+        function openTaskModal() {
+            document.getElementById('taskModal').classList.add('active');
+        }
+
+        function closeTaskModal() {
+            document.getElementById('taskModal').classList.remove('active');
+        }
+
+        async function addTask() {
+            const text = document.getElementById('taskDescription').value;
+            
+            if (text) {
+                await saveTask({
+                    text: text,
+                    completed: 0
+                });
+                closeTaskModal();
+                document.getElementById('taskDescription').value = '';
+            }
+        }
+
+        // ========== FUNCIONS API BRAIN DUMP ==========
+        
+        async function loadBrainDumpNotes() {
+            try {
+                const response = await fetch(`${API_URL}/braindump`);
+                brainDumpNotes = await response.json();
+                renderBrainDumpNotes();
+            } catch (error) {
+                console.error('Error carregant notes Brain Dump:', error);
+            }
+        }
+
+        async function saveBrainDumpNote(noteData) {
+            try {
+                const response = await fetch(`${API_URL}/braindump`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(noteData)
+                });
+                const newNote = await response.json();
+                await loadBrainDumpNotes();
+                return newNote;
+            } catch (error) {
+                console.error('Error guardant nota Brain Dump:', error);
+            }
+        }
+
+        function renderBrainDumpNotes() {
+            const container = document.getElementById('brainDumpContent');
+            
+            if (brainDumpNotes.length === 0) {
+                container.innerHTML = '<div class="empty-state">No hi ha notes encara. Afegeix-ne una!</div>';
+            } else {
+                container.innerHTML = brainDumpNotes.map((note) => `
+                    <div class="brain-note">
+                        <div class="brain-note-title">${note.title}</div>
+                        ${note.description ? `<div class="brain-note-description">${note.description}</div>` : ''}
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openBrainDumpModal() {
+            document.getElementById('brainDumpModal').classList.add('active');
+        }
+
+        function closeBrainDumpModal() {
+            document.getElementById('brainDumpModal').classList.remove('active');
+        }
+
+        async function addBrainDumpNote() {
+            const title = document.getElementById('brainDumpTitle').value;
+            const description = document.getElementById('brainDumpDescription').value;
+            
+            if (title) {
+                await saveBrainDumpNote({
+                    title: title,
+                    description: description
+                });
+                closeBrainDumpModal();
+                document.getElementById('brainDumpTitle').value = '';
+                document.getElementById('brainDumpDescription').value = '';
+            }
+        }
+
+        // Tancar modals amb ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeTaskModal();
+                closeBrainDumpModal();
+            }
+        });
+
+        // Inicialitzar - carregar dades de la base de dades
+        window.addEventListener('DOMContentLoaded', async () => {
+            await loadProjects();
+            await loadTasks();
+            await loadBrainDumpNotes();
+        });
+    </script>
+</body>
+</html>

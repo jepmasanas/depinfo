@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: departament-informatica
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      # Volum persistent per la base de dades SQLite
+      - ./data:/app/data
+      # Si vols desenvolupament en calent (opcional):
+      # - .:/app
+      # - /app/node_modules
+    environment:
+      - NODE_ENV=production
+      - TZ=Europe/Madrid
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Limitar recursos (opcional però recomanat)
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+volumes:
+  data:
+    driver: local

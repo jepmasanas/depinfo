@@ -1,0 +1,25 @@
+🚀 Comandes per Iniciar
+1️⃣ Primera vegada (instal·lar dependències):
+
+npm install
+2️⃣ Engegar el servidor:
+
+npm start
+O directament:
+
+
+node server.js
+📍 Accedir a l'aplicació
+Un cop el servidor estigui en marxa, veuràs:
+
+
+🚀 Servidor executant-se a http://localhost:3000📊 Base de dades: departament.db
+Obre el navegador i ves a: http://localhost:3000
+
+🔄 Si vols reiniciar amb dades noves:
+
+Remove-Item departament.db -Forcenpm start
+Això elimina la base de dades i crea'n una de nova amb les dades d'exemple.
+
+⏹️ Per aturar el servidor:
+Prem Ctrl + C al terminal on s'està executant.
