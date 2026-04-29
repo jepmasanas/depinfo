@@ -5,7 +5,7 @@ services:
     container_name: departament-informatica
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "0.0.0.0:3000:3000"
     volumes:
       # Volum persistent per la base de dades SQLite
       - ./data:/app/data
