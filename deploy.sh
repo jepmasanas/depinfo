@@ -24,6 +24,10 @@ start_app() {
     # Compatible amb Alpine i Ubuntu
     if command -v hostname >/dev/null 2>&1; then
         IP=$(hostname -I 2>/dev/null | awk '{print $1}' || hostname -i 2>/dev/null | awk '{print $1}')
+        [ -n "$IP" ] && echo -e "${GREEN}Disponible a: http://$IP:3000${NC}"
+    fi
+}
+
 stop_app() {
     echo -e "${YELLOW}Aturant l'aplicació...${NC}"
     cd "$PROJECT_DIR"
@@ -43,11 +47,7 @@ show_logs() {
     docker-compose logs -f --tail=100
 }
 
-PROJECT_DIR"
-    docker-compose logs -f --tail=100
-}
-
-function backup_db() {
+backup_db() {
     echo -e "${YELLOW}Creant backup de la base de dades...${NC}"
     mkdir -p "$BACKUP_DIR"
     BACKUP_FILE="$BACKUP_DIR/backup-$(date +%Y%m%d-%H%M%S).db"
