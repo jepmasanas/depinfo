@@ -8,7 +8,7 @@ El sistema utilitza **HTTP Basic Authentication** amb contrasenyes xifrades mitj
 
 ```
 Usuari: admin
-Contrasenya: minions26
+Contrasenya: ---
 ```
 
 ## Gestió d'usuaris
