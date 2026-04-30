@@ -6,7 +6,7 @@
 
 set -e
 
-PROJECT_DIR="/opt/apps/departament-informatica"
+PROJECT_DIR="/opt/apps/depinfo"
 BACKUP_DIR="/backup/departament"
 
 # Colors per output
