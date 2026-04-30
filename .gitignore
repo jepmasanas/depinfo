@@ -1,0 +1,26 @@
+node_modules/
+npm-debug.log
+.env
+.DS_Store
+
+# Autenticació (contrasenyes xifrades)
+users.json
+
+# Base de dades i dades
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Docker
+.dockerignore
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db

@@ -3,6 +3,8 @@ const Database = require('better-sqlite3');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
+const basicAuth = require('express-basic-auth');
+const bcrypt = require('bcrypt');
 
 const app = express();
 const PORT = 3000;
@@ -10,6 +12,40 @@ const PORT = 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// ========== AUTENTICACIÓ ==========
+// Carregar usuaris del fitxer users.json
+const usersFile = path.join(__dirname, 'users.json');
+let users = {};
+
+if (fs.existsSync(usersFile)) {
+    try {
+        users = JSON.parse(fs.readFileSync(usersFile, 'utf8'));
+        console.log(`🔐 Autenticació habilitada amb ${Object.keys(users).length} usuari(s)`);
+    } catch (error) {
+        console.error('❌ Error carregant usuaris:', error.message);
+    }
+} else {
+    console.warn('⚠️  Fitxer users.json no trobat. Executa: node generate-user.js <username> <password>');
+}
+
+// Middleware d'autenticació Basic Auth
+app.use(basicAuth({
+    authorizer: (username, password) => {
+        const userHash = users[username];
+        
+        // Si l'usuari no existeix, retornem false
+        if (!userHash) {
+            return false;
+        }
+        
+        // Comparem la contrasenya amb bcrypt de forma síncrona
+        return bcrypt.compareSync(password, userHash);
+    },
+    challenge: true, // Mostra el popup de login
+    realm: 'Departament Informàtica', // Text que es mostra al popup
+}));
+
 app.use(express.static(__dirname));
 
 // Configurar path de la base de dades (persistent en Docker)

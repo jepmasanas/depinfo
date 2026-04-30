@@ -31,7 +31,7 @@ pct create 100 $TEMPLATE \
   --storage local-lvm \
   --rootfs local-lvm:8 \
   --features nesting=1,keyctl=1 \
-  --unprivileged 1 \
+  --unprivileged 0 \
   --ostype alpine \
   --onboot 1
 
@@ -43,7 +43,8 @@ pct start 100
 1. Proxmox Web → Node → **Create CT**
 2. Template: Alpine 3.18+ (si no el tens, descarrega'l primer)
 3. RAM: 1GB, Disk: 8GB, CPU: 1 core
-4. **⚠️ IMPORTANT**: Options → Features → Marca `nesting` i `keyctl`
+4. **⚠️ DESMARCA** "Unprivileged container" (per evitar problemes amb Docker)
+5. **⚠️ IMPORTANT**: Options → Features → Marca `nesting` i `keyctl`
 
 **⚠️ Errors amb templates?** Consulta [TROUBLESHOOTING-PROXMOX.md](TROUBLESHOOTING-PROXMOX.md)
 
@@ -67,21 +68,28 @@ docker --version
 ### Opció A: Amb Git
 ```bash
 cd /opt/apps
-git clone https://github.com/teu-usuari/departament-informatica.git
-cd departament-informatica
+
+# Si no tens git instal·lat:
+apk add git
+
+# Clonar el repositori
+git clone https://github.com/jepmasanas/depinfo.git
+cd depinfo
+
+# Crear directori per dades i iniciar
 mkdir -p data
 docker-compose up -d
 ```
 
 ### Opció B: Sense Git (des del teu PC Windows)
 ```powershell
-# Al teu PC:
-scp -r C:\Users\Usuario\Desktop\examen root@IP_DEL_LXC:/opt/apps/departament-informatica
+# Al teu PC (PowerShell):
+scp -r C:\Users\Usuario\Desktop\examen root@IP_DEL_LXC:/opt/apps/depinfo
 ```
 
 ```bash
 # Al LXC:
-cd /opt/apps/departament-informatica
+cd /opt/apps/depinfo
 mkdir -p data
 docker-compose up -d
 ```
@@ -140,6 +148,15 @@ apk add bash
 ```bash
 iptables -A INPUT -p tcp --dport 3000 -j ACCEPT
 /etc/init.d/iptables save
+```
+
+**Error "cgroup config" o "memory.max: no such file"?**
+```bash
+# Surt del LXC i a Proxmox executa:
+pct stop 100
+pct set 100 --unprivileged 0
+pct start 100
+# Torna a entrar i prova docker-compose de nou
 ```
 
 ## Recursos del sistema
